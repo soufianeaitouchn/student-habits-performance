@@ -34,22 +34,27 @@ Then open http://localhost:8501.
 
 ## Results
 
+All 1,000 students are kept: the only missing values are in `parental_education_level`, a column the model does not
+use, so the cleaning is done after the variables are selected.
+
 8 regression models were tuned with `GridSearchCV` (5-fold cross-validation) and evaluated on the test set
-(182 students, `random_state=42`, so the results are reproducible).
+(200 students, `random_state=42`, so the results are reproducible).
 
 | Model             | RMSE (test) | MAE  | R² (test) | RMSE (cross-validation) |
 |-------------------|-------------|------|-----------|-------------------------|
-| Random Forest     | 7.10        | 5.69 | 0.81      | 7.80                    |
-| Gradient Boosting | 7.14        | 5.71 | 0.81      | 7.55                    |
-| Lasso             | 7.19        | 5.72 | 0.81      | 7.38                    |
-| **Linear Regression** | **7.19** | **5.72** | **0.81** | **7.38**            |
-| Ridge             | 7.19        | 5.73 | 0.81      | 7.38                    |
-| SVR               | 7.26        | 5.79 | 0.81      | 7.40                    |
-| Decision Tree     | 7.99        | 6.28 | 0.76      | 9.27                    |
-| KNN               | 8.44        | 6.81 | 0.74      | 8.75                    |
+| Lasso             | 7.31        | 5.93 | 0.79      | 7.34                    |
+| Ridge             | 7.32        | 5.95 | 0.79      | 7.34                    |
+| **Linear Regression** | **7.32** | **5.95** | **0.79** | **7.34**            |
+| SVR               | 7.34        | 5.97 | 0.79      | 7.34                    |
+| Gradient Boosting | 7.52        | 6.09 | 0.78      | 7.54                    |
+| Random Forest     | 7.74        | 6.25 | 0.77      | 7.86                    |
+| KNN               | 8.62        | 6.73 | 0.71      | 8.61                    |
+| Decision Tree     | 8.74        | 6.99 | 0.70      | 8.94                    |
 
-The saved model (`models/best_model.pkl`) is **Linear Regression**. Six models perform almost the same on the test set,
-and the linear models are the best in cross-validation; Linear Regression is the simplest of them (no hyperparameters)
-and its coefficients are easy to interpret. It predicts the exam score with an average error of about 7 points.
+The saved model (`models/best_model.pkl`) is **Linear Regression**. The four linear models are the best, on the test set
+and in cross-validation; Linear Regression is the simplest of them (no hyperparameters) and its coefficients are easy to
+interpret. It predicts the exam score with an average error of about 7 points.
 
-**Study hours** is by far the most important factor (correlation 0.82), followed by **mental health** (0.32).
+In the model, **study hours** is by far the most important factor (+9.6 points per daily hour), followed by **sleep**
+and **mental health**. Social media, Netflix and exercise are not in the model: their (weak) links with the score come
+from the exploratory analysis only.
